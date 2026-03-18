@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Diamond Shop - Official</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pyidaungsu:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Pyidaungsu', sans-serif;
+            background-color: #020617;
+            background-image: radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.2) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 70%, rgba(147, 51, 234, 0.15) 0%, transparent 50%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .diamond-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .diamond-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.5);
+        }
+
+        .pass-card {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.8), rgba(88, 28, 135, 0.6));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(59, 130, 246, 0.4);
+            border-radius: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .text-stroke {
+            text-shadow: 0px 4px 6px rgba(0,0,0,0.8);
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+    </style>
+</head>
+<body class="pb-10">
+
+    <header class="bg-black/40 backdrop-blur-lg p-4 sticky top-0 z-50 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
+                <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center border-2 border-white/20 overflow-hidden shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFzmpZ4tZxqtslXgmVaGHrbEIUgyWNZNj4PA&s" alt="Logo">
+                </div>
+                <h1 class="text-2xl font-black italic text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 uppercase tracking-tighter">MLBB Official Centre</h1>
+            </div>
+            <div class="marquee-container bg-blue-900/30 py-2 rounded-full border border-blue-500/20 flex-1 max-w-xl mx-4 hidden md:block">
+                <div class="marquee-content text-sm font-bold text-blue-200 uppercase italic">
+                    💎 ယုံကြည်စိတ်ချရပြီး ဈေးနှုန်းလည်းသက်သာတဲ့ MLBB Diamond Shop ၌ ဝယ်ယူအားပေးကြသော လူကြီးမင်းတို့တစ်ယောက်ချင်းစီတိုင်းကို ကျေးဇူးတင်ပါတယ်ခဗျာ။ 💎
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 mt-6">
+        <div id="page1">
+            <div class="mb-8 p-6 rounded-3xl bg-gradient-to-br from-blue-900/40 to-black/40 border border-blue-500/20">
+                <h2 class="text-3xl font-black text-white italic uppercase tracking-wider">Packages</h2>
+                <p class="text-blue-400 font-bold">စိန်အရေအတွက် စိတ်ကြိုက်ရွေးချယ်ပါ</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 mb-8" id="packageGrid"></div>
+
+            <div id="passSection" class="mt-10">
+                <div class="mb-4 flex items-center gap-3">
+                    <span class="h-1 w-8 bg-blue-500 rounded-full"></span>
+                    <h3 class="text-xl font-black italic uppercase text-blue-400">Premium Pass</h3>
+                </div>
+                <div id="weeklyPassContainer"></div>
+            </div>
+        </div>
+
+        <div id="page2" class="hidden max-w-4xl mx-auto">
+            <button onclick="goBack()" class="mb-6 flex items-center gap-2 text-blue-400 hover:text-white font-black uppercase">
+                &larr; Back to Shop
+            </button>
+            
+            <div class="bg-slate-900 p-8 rounded-3xl border border-blue-500/30 shadow-2xl">
+                <div id="summaryText" class="text-2xl font-black text-center mb-8 p-4 bg-blue-600/20 rounded-2xl border border-blue-500/30"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <input type="number" id="gameId" placeholder="Game User ID" class="w-full bg-black/40 border border-white/10 p-4 rounded-xl outline-none focus:border-blue-500">
+                    <input type="number" id="serverId" placeholder="Server ID" class="w-full bg-black/40 border border-white/10 p-4 rounded-xl outline-none focus:border-blue-500">
+                    <input type="text" id="senderName" placeholder="လွှဲသူအမည်" class="w-full bg-black/40 border border-white/10 p-4 rounded-xl outline-none focus:border-blue-500">
+                    <input type="number" id="lastFive" placeholder="Trans ID (နောက်ဆုံး ၅ လုံး)" class="w-full bg-black/40 border border-white/10 p-4 rounded-xl outline-none focus:border-blue-500">
+                </div>
+
+                <button onclick="submitOrder()" class="w-full bg-blue-600 hover:bg-blue-500 py-5 rounded-2xl font-black text-xl uppercase italic">
+                    Confirm Order
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 px-8 py-4 rounded-xl bg-blue-600 text-white font-bold opacity-0 transition-all duration-300 pointer-events-none z-[100]"></div>
+
+    <script type="module">
+        // Firebase Configuration (သင့်ရဲ့ တကယ့် Key တွေကို ဒီနေရာမှာ အစားထိုးပါ)
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+        import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const packages = [
+            { id: 1, dia: 88, price: 3000 },
+            { id: 2, dia: 150, price: 5000 },
+            { id: 3, dia: 300, price: 10000 },
+            { id: 4, dia: 900, price: 30000 },
+            { id: 5, dia: 1500, price: 50000 },
+            { id: 6, dia: 3000, price: 70000, hot: true }
+        ];
+
+        const weeklyPass = { id: 7, dia: "Weekly Pass", price: 3500 };
+
+        window.selectPackage = (id) => {
+            const pkg = id === 7 ? weeklyPass : packages.find(p => p.id === id);
+            window.selectedPkg = pkg;
+            document.getElementById('summaryText').innerText = `${pkg.dia} - ${pkg.price.toLocaleString()} Ks`;
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        };
+
+        window.goBack = () => {
+            document.getElementById('page1').classList.remove('hidden');
+            document.getElementById('page2').classList.add('hidden');
+        };
+
+        window.submitOrder = async () => {
+            const gid = document.getElementById('gameId').value;
+            const sid = document.getElementById('serverId').value;
+            const name = document.getElementById('senderName').value;
+            const trans = document.getElementById('lastFive').value;
+
+            if (!gid || !sid || !name || !trans) {
+                showToast("⚠️ အချက်အလက်များ ဖြည့်ပါ");
+                return;
+            }
+
+            try {
+                const orderId = 'ORD-' + Date.now();
+                await setDoc(doc(db, "orders", orderId), {
+                    gameId: gid, serverId: sid, item: window.selectedPkg.dia,
+                    price: window.selectedPkg.price, sender: name, transId: trans,
+                    status: 'pending', createdAt: serverTimestamp()
+                });
+                showToast("✅ Order တင်ပြီးပါပြီ။ ၅ မိနစ်အတွင်း စိန်ရောက်ပါမည်။");
+                setTimeout(goBack, 3000);
+            } catch (e) {
+                showToast("❌ Error ဖြစ်သွားပါသည်");
+            }
+        };
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.classList.remove('opacity-0');
+            t.classList.add('opacity-100');
+            setTimeout(() => t.classList.replace('opacity-100', 'opacity-0'), 3000);
+        }
+
+        // Render Packages
+        const grid = document.getElementById('packageGrid');
+        packages.forEach(pkg => {
+            const div = document.createElement('div');
+            div.className = "diamond-card p-6 cursor-pointer text-center";
+            div.onclick = () => selectPackage(pkg.id);
+            div.innerHTML = `
+                <img src="https://cdn.unipin.com/images/merchant_denominations/1734510644-icon-8.png" class="w-20 h-20 mx-auto mb-2">
+                <div class="text-xl font-bold">${pkg.dia} 💎</div>
+                <div class="mt-4 bg-blue-600 py-2 rounded-lg font-bold">${pkg.price} Ks</div>
+            `;
+            grid.appendChild(div);
+        });
+
+        // Weekly Pass Render
+        document.getElementById('weeklyPassContainer').innerHTML = `
+            <div onclick="selectPackage(7)" class="pass-card p-6 cursor-pointer flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <img src="https://cdn.qukasoft.com/f/990724/cG96YWFtNG0vcUp3ZUdGckg4OG5icmdQYmNFPQ/p/mlbb-weekly-diamond-pass-93370750-sw1024sh1024.png" class="w-20 h-20">
+                    <div>
+                        <div class="text-2xl font-bold italic">Weekly Diamond Pass</div>
+                        <div class="text-blue-200">220 Diamonds Total + Rewards</div>
+                    </div>
+                </div>
+                <div class="text-2xl font-bold">3,500 Ks</div>
+            </div>
+        `;
+    </script>
+</body>
+</html>
